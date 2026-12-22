@@ -1,102 +1,165 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sing Along Bingo Party Caller — Free Bonus App | JoyfulLaneCo</title>
+<title>Sing Along Music Bingo Caller &amp; Playlist — JoyfulLaneCo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#7b1e5a,#c2185b 45%,#e65100);color:#fff;min-height:100vh}
-.wrap{max-width:560px;margin:auto;padding:16px 14px 40px}
-h1{font-size:2.1rem;line-height:1.05;margin:8px 0 4px;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.sub{text-align:center;opacity:.95;margin:0 0 14px;font-weight:600}
-.card{background:rgba(255,255,255,.96);color:#311b3d;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.card h2{margin:0 0 10px;font-size:1.15rem}
-button{border:0;border-radius:16px;padding:15px 16px;font-size:1.05rem;font-weight:800;cursor:pointer;background:#eee;color:#311b3d}
-button:active{transform:scale(.97)}
-.big{width:100%;font-size:1.5rem;padding:20px;background:linear-gradient(90deg,#ff9800,#ffc107);color:#4a2400;box-shadow:0 6px 0 #b25f00}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
-.chip{padding:11px 8px;font-size:.95rem}.chip.on{background:#c2185b;color:#fff}
-#now{text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center}
-#nowTitle{font-size:2rem;font-weight:900;line-height:1.1}
-#nowArtist{font-size:1.2rem;color:#7b1e5a;font-weight:700;margin-top:6px}
-.spin{animation:pop .7s ease}@keyframes pop{0%{transform:scale(.6) rotate(-4deg);opacity:.2}60%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
-#timerWrap{text-align:center}
-#ring{width:130px;height:130px;margin:auto;position:relative}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#880e4f,#c2185b 48%,#e65100);color:#fff;min-height:100vh}
+.wrap{max-width:540px;margin:auto;padding:14px 12px 40px}
+h1{font-size:1.95rem;line-height:1.05;margin:4px 0 4px;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.22);letter-spacing:-.5px}
+.sub{text-align:center;opacity:.96;margin:0 0 12px;font-weight:600;font-size:.95rem}
+.card{background:rgba(255,255,255,.97);color:#311b3d;border-radius:20px;padding:15px;margin:12px 0;box-shadow:0 10px 28px rgba(0,0,0,.26)}
+.card h2{margin:0 0 9px;font-size:1.1rem;color:#880e4f}
+button,a.btn{border:0;border-radius:14px;padding:13px 14px;font-size:1rem;font-weight:800;cursor:pointer;background:#f3e5f5;color:#311b3d;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .08s}
+button:active,a.btn:active{transform:scale(.97)}
+.big{width:100%;font-size:1.45rem;padding:18px;background:linear-gradient(90deg,#ff9800,#ffc107);color:#4a2400;box-shadow:0 5px 0 #b25f00;border-radius:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button,.row a.btn{flex:1;min-width:110px}
+.chip{padding:10px 8px;font-size:.92rem;background:#fce4ec;color:#880e4f}.chip.on{background:#c2185b;color:#fff}
+#now{text-align:center;padding:16px 14px;border:3px solid #ffc107}
+#nowNum{display:inline-block;background:#fce4ec;color:#c2185b;font-weight:900;font-size:.82rem;padding:4px 12px;border-radius:99px;margin-bottom:6px}
+#nowTitle{font-size:1.95rem;font-weight:900;line-height:1.12;color:#311b3d;margin:2px 0}
+#nowArtist{font-size:1.15rem;color:#880e4f;font-weight:700;margin-top:4px}
+.playRow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ytBtn{flex:1;min-width:140px;background:#d32f2f;color:#fff;box-shadow:0 4px 0 #8e0000;font-size:.98rem;padding:13px 10px}
+.spBtn{flex:1;min-width:140px;background:#1db954;color:#fff;box-shadow:0 4px 0 #117a37;font-size:.98rem;padding:13px 10px}
+.playRow.hidden{display:none}
+.spin{animation:pop .55s ease}@keyframes pop{0%{transform:scale(.75);opacity:.3}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:2px dashed #f8bbd0}
+#ring{width:72px;height:72px;position:relative;flex-shrink:0}
 #ring svg{transform:rotate(-90deg)}
-#tsec{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900}
-.pat{display:grid;grid-template-columns:repeat(5,34px);gap:4px;justify-content:center;margin:10px 0}
-.pat div{width:34px;height:34px;border-radius:8px;background:#f3e5f5;border:2px solid #ce93d8}
+#tsec{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;color:#c2185b}
+.tbtns{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.tbtns button{flex:1;padding:10px 8px;font-size:.88rem;min-width:68px}
+.plRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.plBtn{flex:1;min-width:140px;background:#fff3e0;color:#bf360c;border:2px solid #ffb74d;font-size:.9rem;padding:10px 10px}
+.pat{display:grid;grid-template-columns:repeat(5,32px);gap:4px;justify-content:center;margin:10px 0}
+.pat div{width:32px;height:32px;border-radius:7px;background:#fce4ec;border:2px solid #f48fb1}
 .pat div.on{background:#ffc107;border-color:#ff9800}
 .pat div.free{background:#c2185b;color:#fff;font-size:.55rem;display:flex;align-items:center;justify-content:center;font-weight:900}
-input,select{width:100%;padding:14px;border:2px solid #ce93d8;border-radius:14px;font-size:1.1rem;margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.grid button{padding:9px 0;font-size:.8rem;border-radius:9px;background:#f3e5f5}
+input{width:100%;padding:13px;border:2px solid #f48fb1;border-radius:14px;font-size:1.05rem;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.grid button{padding:8px 0;font-size:.78rem;border-radius:8px;background:#fce4ec;color:#880e4f}
 .grid button.played{background:#2e7d32;color:#fff}
 .grid button.last{background:#ffc107;color:#4a2400;outline:3px solid #e65100}
-#msg{font-weight:800;text-align:center;min-height:1.4em;margin-top:10px;font-size:1.05rem}
-ol{margin:6px 0;padding-left:22px}li{margin:5px 0;font-weight:600}
+#msg{font-weight:800;text-align:center;min-height:1.3em;margin:10px 0 6px;font-size:.96rem;color:#880e4f}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.step{background:#fff8e1;border:2px solid #ffe082;border-radius:12px;padding:8px 6px;text-align:center;font-size:.78rem;font-weight:700;color:#4a2400}
+.step b{display:block;font-size:1rem;color:#c2185b;margin-bottom:2px}
 .confetti{position:fixed;top:-10px;width:12px;height:18px;z-index:99;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.7}}
-.small{font-size:.9rem;opacity:.85}
+.small{font-size:.86rem;opacity:.88;margin:4px 0}
 .board{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
-.board div{background:#fff8e1;border:2px solid #ffcc80;border-radius:9px;padding:7px 3px;font-size:.68rem;font-weight:700;text-align:center;min-height:52px;display:flex;align-items:center;justify-content:center}
+.board div{background:#fff8e1;border:2px solid #ffcc80;border-radius:9px;padding:6px 3px;font-size:.66rem;font-weight:700;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center}
 .board div.hit{background:#c8e6c9;border-color:#2e7d32}
 .board div.win{background:#ffc107;border-color:#e65100}
+#songInfo{font-weight:700;text-align:center;margin-top:10px}
+.miniLinks{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.miniLinks a{padding:7px 12px;font-size:.82rem;border-radius:10px}
 </style></head><body><div class="wrap">
-<h1>🎤 SING ALONG<br>BINGO PARTY!</h1>
-<p class="sub">The free caller app by JoyfulLaneCo — press play, sing loud, shout BINGO!</p>
+<h1>🎤 SING ALONG BINGO</h1>
+<p class="sub">Free Party Caller + Instant YouTube &amp; Spotify Play · JoyfulLaneCo</p>
 
-<div class="card"><h2>▶️ How to play (30 seconds)</h2>
-<ol><li>Give everyone a printed card + markers.</li>
-<li>Pick a round pattern + song pack below.</li>
-<li>Tap <b>DRAW SONG</b>, play that song on your music service for ~30 seconds. Everyone sings + marks it if it's on their card.</li>
-<li>First to complete the pattern shouts <b>BINGO!</b> — check their card number here. Confetti means they really won! 🎉</li></ol></div>
+<div class="card" id="now">
+  <div id="nowNum">Ready · 100 Songs in the Hat</div>
+  <div id="nowTitle">Tap DRAW SONG!</div>
+  <div id="nowArtist">🎶 Press play, sing loud, shout BINGO!</div>
+  <div class="playRow hidden" id="playRow">
+    <a class="btn ytBtn" id="ytLink" href="#" target="_blank" rel="noopener">▶ Play on YouTube</a>
+    <a class="btn spBtn" id="spLink" href="#" target="_blank" rel="noopener">🎧 Open on Spotify</a>
+  </div>
+  <p id="msg"></p>
+  <button class="big" id="draw">🎲 DRAW SONG</button>
+  <div class="tbar">
+    <div id="ring">
+      <svg width="72" height="72"><circle cx="36" cy="36" r="30" fill="none" stroke="#fce4ec" stroke-width="8"/><circle id="arc" cx="36" cy="36" r="30" fill="none" stroke="#c2185b" stroke-width="8" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="0"/></svg>
+      <div id="tsec">30</div>
+    </div>
+    <div class="tbtns">
+      <button id="pause">⏸ Pause</button>
+      <button id="plus">+10s</button>
+      <button id="restartT">↺ 30s</button>
+      <button id="undo">↩ Undo</button>
+      <button id="newGame">🆕 Reset</button>
+    </div>
+  </div>
+</div>
 
-<div class="card"><h2>🏆 Round pattern</h2><div class="row" id="pats">
-<button class="chip on" data-p="line">➖ Any Line</button>
-<button class="chip" data-p="corners">🔲 Four Corners</button>
-<button class="chip" data-p="full">🌕 Full House</button></div>
-<div class="pat" id="patGrid"></div><p class="small" id="patText" style="text-align:center"></p></div>
+<div class="card">
+  <h2>▶️ 3-Step Quick Play</h2>
+  <div class="steps">
+    <div class="step"><b>1. Draw</b>Tap DRAW SONG above</div>
+    <div class="step"><b>2. Play</b>Tap YouTube or Spotify</div>
+    <div class="step"><b>3. Bingo!</b>Check card # below</div>
+  </div>
+</div>
 
-<div class="card"><h2>🎵 Song pack</h2><div class="row" id="packs">
-<button class="chip on" data-k="all">🎉 All 100</button>
-<button class="chip" data-k="70">🪩 70s Disco</button>
-<button class="chip" data-k="80">📼 80s Pop</button>
-<button class="chip" data-k="90">🎧 90s Party</button></div>
-<p class="small">Decade packs match the FREE Bonus Kit mini editions.</p></div>
+<div class="card">
+  <h2>🎶 Full 100-Song YouTube Playlists</h2>
+  <p class="small">Prefer non-stop auto-play? Launch all 100 verified sing-along hits in 1 tap (no login needed):</p>
+  <div class="plRow">
+    <a class="btn plBtn" href="https://www.youtube.com/watch_videos?video_ids=xFrGuyw1V8s,unfzfe8f9NI,Sj_9CiNkkn4,BshxCIjNEjY,XEjLoHdbVeE,fNFzfwLM72c,SkypZuY6ZvA,1sqE6P3XyiQ,Gs069dndIYk,god7hAPv8f0,aXgSHL7efKg,RLTDpewIpfw,oMVe_HcyP9Y,6dYWe1c3OyU,3GwjfUFyY6M,CS9OO0S5w2k,Zg3q6qW2aKo,j3-R8oVuwmE,_BlkTSKqE_8,ABfQuZqq8wg,y3KJ7d2qBoA,hwZNL7QVJjE,2RicaUqd9Hg,2Q_ZzBGPdqE,m2uTFF_3MaA,Mki34tyoCp0,A_MjCqQoLLA,CGj85pVzRJs,Ts0XSyWpMnU,rBrd_3VMC3c,4F_RCWVoL4s,UfmkgQRmmeE,A19350JoiE8,5tpxXDILZHs,xvqeSJlgaNk,j3plj_Xplus,sq3awlDqAVo,ovoBi3pXD_A,GuCBXTfoVq8,A134hShx_gw,P9yIoSpWWNE,TTfYnRQgKgY,pWK7v0gIHLo,PIb6AZdTr-A,LPn0KFlbqX8,VdQY7BusJNU,pIgZ7gMze7A,E8gmARGvPlI,izGwDsrQ1eQ,6Cs3Pvmmv0E" target="_blank" rel="noopener">▶ YouTube Part 1 (Songs 1–50)</a>
+    <a class="btn plBtn" href="https://www.youtube.com/watch_videos?video_ids=iPUmE-tne5U,9SOryJvTAGs,JmcA9LIIXWw,2nXGPZaTKik,djV11Xbc914,FTQbiNvZqaY,htgr3pvBr-I,btPJPFnesV4,lDK9QqIzhwk,KrZHPOeOxQQ,9f06QZCVUHg,3eT464L1YRA,OMOGaugKpzs,MbXWrmQW-OE,1k8craCGpgs,1w7OgIMMRc4,rY0WxgSXdEE,-tJYN-eG1zk,04854XqcfCY,fJ9rUzIMcZQ,a01QQZyl-_I,lXgkuM2NhYI,VbD_kBJc_gI,PSQWUZ8a2Ho,hKAT3Kp56Yg,eH3giaIzONA,m3-hY-hlhBg,ZJL4UGSbeFg,mqFLXayD6e8,gJLIiF15wjQ,9wfpXI5PKlw,5JD6ejmlpa8,3wkuqRFXNvI,50kP4S0peAs,vm262cXxRrU,L_jWHffIx5E,cB9JJIoAdYM,LQj--Kjn0z8,OPf0YbXqDm0,ZbZSe6N_BXs,ru0K8uYEZWw,TUVcZfQe-Kw,OiC1rgCPmUQ,CevxZvSJLk8,QGJuMBdaqIw,VPRjCeoBqrI,dvgZkm1xWPE,6k8cpUkKK4c,LjhCEhWiKXk,vJ9KFEJVISo" target="_blank" rel="noopener">▶ YouTube Part 2 (Songs 51–100)</a>
+  </div>
+</div>
 
-<div class="card" id="now"><div class="small" id="count">Ready? 100 songs in the hat</div>
-<div id="nowTitle">Tap DRAW SONG!</div><div id="nowArtist">🎶 🎤 🎶</div></div>
-<button class="big" id="draw">🎲 DRAW SONG</button>
-<div class="card" id="timerWrap"><h2>⏱️ Sing-along timer</h2>
-<div id="ring"><svg width="130" height="130"><circle cx="65" cy="65" r="56" fill="none" stroke="#f3e5f5" stroke-width="13"/><circle id="arc" cx="65" cy="65" r="56" fill="none" stroke="#e65100" stroke-width="13" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="0"/></svg><div id="tsec">30</div></div>
-<div class="row"><button id="pause">⏸️ Pause</button><button id="plus">➕10s</button><button id="restartT">↺ 30s</button></div>
-<p id="msg"></p>
-<div class="row"><button id="undo">↩️ Undo song</button><button id="newGame">🆕 New game</button></div></div>
+<div class="card"><h2>🏆 Round Pattern &amp; Song Pack</h2>
+  <div class="row" id="pats" style="margin-bottom:8px">
+    <button class="chip on" data-p="line">➖ Any Line</button>
+    <button class="chip" data-p="corners">🔲 4 Corners</button>
+    <button class="chip" data-p="full">🌕 Full House</button>
+  </div>
+  <div class="pat" id="patGrid"></div>
+  <p class="small" id="patText" style="text-align:center"></p>
+  <div class="row" id="packs" style="margin-top:10px">
+    <button class="chip on" data-k="all">🎉 All 100</button>
+    <button class="chip" data-k="70">🪩 70s</button>
+    <button class="chip" data-k="80">📼 80s</button>
+    <button class="chip" data-k="90">🎧 90s</button>
+  </div>
+</div>
 
-<div class="card"><h2>✅ Winner checker — card number</h2>
-<p class="small">Someone shouted BINGO? Type the number printed on their card (1–300). We check the real card against every song played.</p>
-<input id="cardNo" type="number" min="1" max="300" placeholder="Card number, e.g. 42">
-<button class="big" id="check" style="font-size:1.2rem;padding:16px">🏆 CHECK THIS CARD</button>
-<p id="checkMsg" style="font-weight:800;text-align:center"></p><div class="board" id="board"></div></div>
+<div class="card"><h2>✅ Winner Checker (Cards 1–300)</h2>
+  <p class="small">Someone shouted BINGO? Enter their card number to verify every played song automatically.</p>
+  <input id="cardNo" type="number" min="1" max="300" placeholder="Card number, e.g. 42">
+  <button class="big" id="check" style="font-size:1.15rem;padding:14px">🏆 CHECK THIS CARD</button>
+  <p id="checkMsg" style="font-weight:800;text-align:center"></p>
+  <div class="board" id="board"></div>
+</div>
 
-<div class="card"><h2>👥 Players & leaderboard</h2>
-<div class="row"><input id="pname" placeholder="Player name" style="flex:2"><button id="addP" style="flex:1;background:#2e7d32;color:#fff">➕ Add</button></div>
-<ol id="board2"></ol>
-<div class="row"><button id="singoff">🎤 Sing-off tie-breaker</button></div>
-<p id="singMsg" style="font-weight:800;text-align:center"></p></div>
+<div class="card"><h2>👥 Players &amp; Leaderboard</h2>
+  <div class="row"><input id="pname" placeholder="Player name" style="flex:2;margin:0"><button id="addP" style="flex:1;background:#2e7d32;color:#fff">➕ Add</button></div>
+  <ol id="board2" style="margin:8px 0;padding-left:22px"></ol>
+  <div class="row"><button id="singoff">🎤 Sing-Off Tie-Breaker</button></div>
+  <p id="singMsg" style="font-weight:800;text-align:center"></p>
+</div>
 
-<div class="card"><h2>🎧 Songs played <span id="playedCount"></span></h2>
-<p class="small">Tap any number to see the song. Green = played, gold = latest.</p>
-<div class="grid" id="songGrid"></div><p id="songInfo" style="font-weight:700;text-align:center"></p></div>
-<p class="sub">Made with ♥ by JoyfulLaneCo · Works offline · No sign-up</p>
+<div class="card"><h2>🎧 Songs Played <span id="playedCount"></span></h2>
+  <p class="small">Tap any number to see the song &amp; instant play links. Green = played, gold = latest.</p>
+  <div class="grid" id="songGrid"></div>
+  <div id="songInfo"></div>
+</div>
+
+<p class="sub">Made with ♥ by JoyfulLaneCo · Works on any phone · No sign-up</p>
 </div>
 <script>
-const SONGS=[["Dancing Queen", "ABBA"], ["Mamma Mia", "ABBA"], ["Waterloo", "ABBA"], ["Super Trouper", "ABBA"], ["Gimme! Gimme! Gimme!", "ABBA"], ["Stayin' Alive", "Bee Gees"], ["Night Fever", "Bee Gees"], ["You Should Be Dancing", "Bee Gees"], ["September", "Earth, Wind & Fire"], ["Boogie Wonderland", "Earth, Wind & Fire"], ["Le Freak", "Chic"], ["Good Times", "Chic"], ["We Are Family", "Sister Sledge"], ["I Will Survive", "Gloria Gaynor"], ["Celebration", "Kool & The Gang"], ["YMCA", "Village People"], ["Macho Man", "Village People"], ["Disco Inferno", "The Trammps"], ["Love Train", "The O'Jays"], ["Ain't No Mountain High Enough", "Marvin Gaye & Tammi Terrell"], ["My Girl", "The Temptations"], ["Stand by Me", "Ben E. King"], ["Twist and Shout", "The Beatles"], ["Help!", "The Beatles"], ["Yellow Submarine", "The Beatles"], ["All You Need Is Love", "The Beatles"], ["Hey Jude", "The Beatles"], ["Let It Be", "The Beatles"], ["Imagine", "John Lennon"], ["What a Wonderful World", "Louis Armstrong"], ["Sweet Caroline", "Neil Diamond"], ["Brown Eyed Girl", "Van Morrison"], ["Build Me Up Buttercup", "The Foundations"], ["I'm a Believer", "The Monkees"], ["Daydream Believer", "The Monkees"], ["Sugar, Sugar", "The Archies"], ["Happy Together", "The Turtles"], ["You Can't Hurry Love", "The Supremes"], ["Dancing in the Street", "Martha and the Vandellas"], ["Respect", "Aretha Franklin"], ["Think", "Aretha Franklin"], ["Proud Mary", "Tina Turner"], ["River Deep, Mountain High", "Ike & Tina Turner"], ["Girls Just Want to Have Fun", "Cyndi Lauper"], ["True Colors", "Cyndi Lauper"], ["Time After Time", "Cyndi Lauper"], ["Wake Me Up Before You Go-Go", "Wham!"], ["Last Christmas", "Wham!"], ["Careless Whisper", "George Michael"], ["Faith", "George Michael"], ["Walking on Sunshine", "Katrina and the Waves"], ["Love Shack", "The B-52's"], ["Karma Chameleon", "Culture Club"], ["Do You Really Want to Hurt Me", "Culture Club"], ["Take On Me", "a-ha"], ["Africa", "Toto"], ["Hold the Line", "Toto"], ["Eye of the Tiger", "Survivor"], ["Livin' on a Prayer", "Bon Jovi"], ["You Give Love a Bad Name", "Bon Jovi"], ["Summer of '69", "Bryan Adams"], ["Heaven", "Bryan Adams"], ["Every Breath You Take", "The Police"], ["Message in a Bottle", "The Police"], ["Don't Stop Believin'", "Journey"], ["Sweet Child O' Mine", "Guns N' Roses"], ["Another One Bites the Dust", "Queen"], ["We Will Rock You", "Queen"], ["We Are the Champions", "Queen"], ["Bohemian Rhapsody", "Queen"], ["Under Pressure", "Queen & David Bowie"], ["Heroes", "David Bowie"], ["Let's Dance", "David Bowie"], ["Dancing with Tears in My Eyes", "Ultravox"], ["Vienna", "Ultravox"], ["I Wanna Dance with Somebody", "Whitney Houston"], ["How Will I Know", "Whitney Houston"], ["Man! I Feel Like a Woman!", "Shania Twain"], ["That Don't Impress Me Much", "Shania Twain"], ["Wannabe", "Spice Girls"], ["Spice Up Your Life", "Spice Girls"], ["Stop", "Spice Girls"], ["Viva Forever", "Spice Girls"], ["Reach", "S Club 7"], ["Don't Stop Movin'", "S Club 7"], ["All Star", "Smash Mouth"], ["Then the Morning Comes", "Smash Mouth"], ["Walking on the Sun", "Smash Mouth"], ["Uptown Funk", "Mark Ronson ft. Bruno Mars"], ["Happy", "Pharrell Williams"], ["Can't Stop the Feeling!", "Justin Timberlake"], ["Levitating", "Dua Lipa"], ["Dance the Night", "Dua Lipa"], ["Roar", "Katy Perry"], ["Firework", "Katy Perry"], ["A Sky Full of Stars", "Coldplay"], ["Viva la Vida", "Coldplay"], ["Count on Me", "Bruno Mars"], ["Just the Way You Are", "Bruno Mars"], ["Best Day of My Life", "American Authors"]];
+const SONGS=[["Dancing Queen", "ABBA", "xFrGuyw1V8s"], ["Mamma Mia", "ABBA", "unfzfe8f9NI"], ["Waterloo", "ABBA", "Sj_9CiNkkn4"], ["Super Trouper", "ABBA", "BshxCIjNEjY"], ["Gimme! Gimme! Gimme!", "ABBA", "XEjLoHdbVeE"], ["Stayin' Alive", "Bee Gees", "fNFzfwLM72c"], ["Night Fever", "Bee Gees", "SkypZuY6ZvA"], ["You Should Be Dancing", "Bee Gees", "1sqE6P3XyiQ"], ["September", "Earth, Wind & Fire", "Gs069dndIYk"], ["Boogie Wonderland", "Earth, Wind & Fire", "god7hAPv8f0"], ["Le Freak", "Chic", "aXgSHL7efKg"], ["Good Times", "Chic", "RLTDpewIpfw"], ["We Are Family", "Sister Sledge", "oMVe_HcyP9Y"], ["I Will Survive", "Gloria Gaynor", "6dYWe1c3OyU"], ["Celebration", "Kool & The Gang", "3GwjfUFyY6M"], ["YMCA", "Village People", "CS9OO0S5w2k"], ["Macho Man", "Village People", "Zg3q6qW2aKo"], ["Disco Inferno", "The Trammps", "j3-R8oVuwmE"], ["Love Train", "The O'Jays", "_BlkTSKqE_8"], ["Ain't No Mountain High Enough", "Marvin Gaye & Tammi Terrell", "ABfQuZqq8wg"], ["My Girl", "The Temptations", "y3KJ7d2qBoA"], ["Stand by Me", "Ben E. King", "hwZNL7QVJjE"], ["Twist and Shout", "The Beatles", "2RicaUqd9Hg"], ["Help!", "The Beatles", "2Q_ZzBGPdqE"], ["Yellow Submarine", "The Beatles", "m2uTFF_3MaA"], ["All You Need Is Love", "The Beatles", "Mki34tyoCp0"], ["Hey Jude", "The Beatles", "A_MjCqQoLLA"], ["Let It Be", "The Beatles", "CGj85pVzRJs"], ["Imagine", "John Lennon", "Ts0XSyWpMnU"], ["What a Wonderful World", "Louis Armstrong", "rBrd_3VMC3c"], ["Sweet Caroline", "Neil Diamond", "4F_RCWVoL4s"], ["Brown Eyed Girl", "Van Morrison", "UfmkgQRmmeE"], ["Build Me Up Buttercup", "The Foundations", "A19350JoiE8"], ["I'm a Believer", "The Monkees", "5tpxXDILZHs"], ["Daydream Believer", "The Monkees", "xvqeSJlgaNk"], ["Sugar, Sugar", "The Archies", "j3plj_Xplus"], ["Happy Together", "The Turtles", "sq3awlDqAVo"], ["You Can't Hurry Love", "The Supremes", "ovoBi3pXD_A"], ["Dancing in the Street", "Martha and the Vandellas", "GuCBXTfoVq8"], ["Respect", "Aretha Franklin", "A134hShx_gw"], ["Think", "Aretha Franklin", "P9yIoSpWWNE"], ["Proud Mary", "Tina Turner", "TTfYnRQgKgY"], ["River Deep, Mountain High", "Ike & Tina Turner", "pWK7v0gIHLo"], ["Girls Just Want to Have Fun", "Cyndi Lauper", "PIb6AZdTr-A"], ["True Colors", "Cyndi Lauper", "LPn0KFlbqX8"], ["Time After Time", "Cyndi Lauper", "VdQY7BusJNU"], ["Wake Me Up Before You Go-Go", "Wham!", "pIgZ7gMze7A"], ["Last Christmas", "Wham!", "E8gmARGvPlI"], ["Careless Whisper", "George Michael", "izGwDsrQ1eQ"], ["Faith", "George Michael", "6Cs3Pvmmv0E"], ["Walking on Sunshine", "Katrina and the Waves", "iPUmE-tne5U"], ["Love Shack", "The B-52's", "9SOryJvTAGs"], ["Karma Chameleon", "Culture Club", "JmcA9LIIXWw"], ["Do You Really Want to Hurt Me", "Culture Club", "2nXGPZaTKik"], ["Take On Me", "a-ha", "djV11Xbc914"], ["Africa", "Toto", "FTQbiNvZqaY"], ["Hold the Line", "Toto", "htgr3pvBr-I"], ["Eye of the Tiger", "Survivor", "btPJPFnesV4"], ["Livin' on a Prayer", "Bon Jovi", "lDK9QqIzhwk"], ["You Give Love a Bad Name", "Bon Jovi", "KrZHPOeOxQQ"], ["Summer of '69", "Bryan Adams", "9f06QZCVUHg"], ["Heaven", "Bryan Adams", "3eT464L1YRA"], ["Every Breath You Take", "The Police", "OMOGaugKpzs"], ["Message in a Bottle", "The Police", "MbXWrmQW-OE"], ["Don't Stop Believin'", "Journey", "1k8craCGpgs"], ["Sweet Child O' Mine", "Guns N' Roses", "1w7OgIMMRc4"], ["Another One Bites the Dust", "Queen", "rY0WxgSXdEE"], ["We Will Rock You", "Queen", "-tJYN-eG1zk"], ["We Are the Champions", "Queen", "04854XqcfCY"], ["Bohemian Rhapsody", "Queen", "fJ9rUzIMcZQ"], ["Under Pressure", "Queen & David Bowie", "a01QQZyl-_I"], ["Heroes", "David Bowie", "lXgkuM2NhYI"], ["Let's Dance", "David Bowie", "VbD_kBJc_gI"], ["Dancing with Tears in My Eyes", "Ultravox", "PSQWUZ8a2Ho"], ["Vienna", "Ultravox", "hKAT3Kp56Yg"], ["I Wanna Dance with Somebody", "Whitney Houston", "eH3giaIzONA"], ["How Will I Know", "Whitney Houston", "m3-hY-hlhBg"], ["Man! I Feel Like a Woman!", "Shania Twain", "ZJL4UGSbeFg"], ["That Don't Impress Me Much", "Shania Twain", "mqFLXayD6e8"], ["Wannabe", "Spice Girls", "gJLIiF15wjQ"], ["Spice Up Your Life", "Spice Girls", "9wfpXI5PKlw"], ["Stop", "Spice Girls", "5JD6ejmlpa8"], ["Viva Forever", "Spice Girls", "3wkuqRFXNvI"], ["Reach", "S Club 7", "50kP4S0peAs"], ["Don't Stop Movin'", "S Club 7", "vm262cXxRrU"], ["All Star", "Smash Mouth", "L_jWHffIx5E"], ["Then the Morning Comes", "Smash Mouth", "cB9JJIoAdYM"], ["Walking on the Sun", "Smash Mouth", "LQj--Kjn0z8"], ["Uptown Funk", "Mark Ronson ft. Bruno Mars", "OPf0YbXqDm0"], ["Happy", "Pharrell Williams", "ZbZSe6N_BXs"], ["Can't Stop the Feeling!", "Justin Timberlake", "ru0K8uYEZWw"], ["Levitating", "Dua Lipa", "TUVcZfQe-Kw"], ["Dance the Night", "Dua Lipa", "OiC1rgCPmUQ"], ["Roar", "Katy Perry", "CevxZvSJLk8"], ["Firework", "Katy Perry", "QGJuMBdaqIw"], ["A Sky Full of Stars", "Coldplay", "VPRjCeoBqrI"], ["Viva la Vida", "Coldplay", "dvgZkm1xWPE"], ["Count on Me", "Bruno Mars", "6k8cpUkKK4c"], ["Just the Way You Are", "Bruno Mars", "LjhCEhWiKXk"], ["Best Day of My Life", "American Authors", "vJ9KFEJVISo"]];
 const CARDS=[[63,24,11,66,27,61,96,69,19,82,49,12,84,21,43,77,20,94,29,97,5,54,88,81],[78,22,15,93,20,83,82,60,40,34,13,9,80,3,72,0,4,1,64,14,85,97,10,71],[65,60,54,89,29,48,25,86,53,72,70,5,8,4,21,1,6,99,64,38,23,66,98,76],[94,92,59,13,98,11,5,64,2,63,0,57,97,50,18,8,48,76,88,49,99,24,1,54],[11,84,23,48,26,1,40,17,35,82,95,64,97,92,29,89,50,42,99,31,43,91,60,58],[47,31,35,65,79,33,88,9,54,56,40,52,98,45,16,97,92,10,89,83,55,7,80,72],[19,26,69,57,31,23,25,42,64,27,97,73,17,74,47,72,56,71,18,32,34,11,93,52],[20,8,91,41,92,40,97,17,6,14,23,45,62,25,0,24,75,9,70,85,73,60,63,72],[37,14,20,97,32,53,58,50,77,57,1,48,39,74,8,84,4,36,45,95,62,81,79,16],[67,62,48,59,61,40,73,89,8,34,94,39,17,36,58,97,55,41,21,10,53,52,95,77],[33,51,54,39,94,66,92,64,99,28,62,71,5,74,37,72,76,34,79,43,96,63,70,55],[9,4,42,57,47,0,78,98,31,69,53,97,3,46,26,27,91,68,82,86,74,37,67,30],[60,8,36,28,91,11,77,43,74,22,68,41,54,79,15,89,47,29,95,72,71,40,10,32],[60,68,20,83,35,77,59,6,90,14,62,22,13,43,44,11,46,18,34,31,65,5,15,50],[86,35,1,95,32,9,21,70,27,48,37,92,10,30,31,81,60,52,96,91,19,76,85,6],[35,26,40,52,91,58,94,55,97,63,29,69,87,98,25,19,88,37,62,30,20,14,27,2],[71,78,60,62,79,91,32,82,58,37,20,40,18,61,26,74,81,97,87,35,63,34,36,38],[36,27,65,16,97,87,28,50,4,6,38,86,95,91,12,45,20,78,1,26,54,46,39,80],[1,95,36,57,19,93,91,77,35,7,48,62,13,89,47,65,5,92,34,10,3,56,15,74],[27,34,75,84,86,47,93,41,87,72,0,55,58,18,2,1,17,5,76,10,74,97,96,24],[46,52,35,67,30,11,91,26,27,82,36,34,55,81,75,17,10,98,88,66,33,57,61,38],[48,14,40,7,60,41,96,88,18,62,92,6,0,38,72,9,19,15,80,70,68,63,86,87],[22,99,91,13,42,5,56,16,30,71,38,8,67,55,93,63,86,40,80,92,72,1,51,0],[50,83,69,78,19,64,57,3,88,0,94,43,25,48,72,20,1,5,2,28,85,84,12,47],[51,52,92,1,54,18,84,46,43,41,31,65,60,30,89,83,77,49,80,9,48,69,88,66],[58,67,31,49,32,72,28,36,66,43,16,63,41,91,88,70,11,18,44,25,24,69,73,51],[90,87,74,82,63,22,81,57,31,77,75,20,19,39,32,0,73,99,46,69,15,48,72,43],[67,20,80,29,19,62,13,65,35,89,34,23,44,43,12,1,72,92,38,70,91,7,93,32],[11,64,77,7,38,2,36,20,6,18,98,28,88,69,87,82,44,71,53,46,54,15,30,56],[88,64,36,25,78,65,31,76,81,83,45,0,7,43,59,35,48,46,63,22,98,70,18,1],[91,23,84,62,15,36,38,85,18,51,77,59,19,73,10,42,99,26,5,95,11,1,93,2],[36,93,28,88,99,80,62,41,51,1,39,9,63,65,43,72,68,64,67,4,89,92,37,69],[68,98,33,27,63,39,97,74,83,38,53,75,23,43,57,70,37,19,35,42,82,0,88,85],[13,78,49,8,60,25,98,38,20,17,73,95,57,83,26,1,31,87,21,63,53,7,96,52],[55,18,62,37,13,11,0,43,38,7,98,41,26,96,76,50,48,54,95,74,24,87,93,90],[94,42,26,60,63,49,25,11,24,21,27,33,89,55,0,53,71,20,38,4,22,34,58,16],[74,90,12,38,29,45,60,93,46,66,30,83,77,65,5,71,47,57,92,72,51,15,54,70],[61,9,14,51,94,75,48,2,39,91,19,15,36,13,99,24,7,22,35,3,88,4,32,63],[8,65,25,43,46,55,99,79,1,39,34,60,31,74,20,7,93,27,92,67,81,29,84,21],[51,90,58,14,21,82,57,34,31,1,71,22,16,43,45,13,78,63,79,96,66,4,85,36],[95,23,60,37,44,85,96,59,28,8,48,3,34,88,89,63,55,98,20,18,75,71,53,51],[56,63,54,16,93,89,50,44,38,26,92,49,23,67,17,83,64,2,37,8,10,14,31,33],[18,15,90,55,36,70,34,64,27,49,8,52,81,68,94,92,86,57,42,46,50,28,96,43],[96,12,17,58,80,51,62,18,84,83,66,15,32,90,52,78,29,85,64,47,19,34,1,79],[81,82,22,4,91,73,53,1,80,15,40,38,50,65,14,93,99,35,45,30,46,72,51,41],[82,98,31,30,24,87,26,28,69,17,97,93,23,48,40,11,91,6,20,76,94,22,39,29],[3,59,55,12,53,13,30,24,82,63,18,51,0,64,75,66,60,27,1,78,68,52,4,22],[50,97,94,68,93,37,82,95,58,10,53,71,65,99,87,79,74,42,69,28,32,66,72,88],[81,96,40,39,26,87,52,31,32,30,6,17,94,91,4,35,45,41,56,42,64,12,19,65],[22,30,14,5,15,64,71,63,0,18,29,73,99,3,47,58,66,75,91,54,76,83,2,82],[18,42,30,8,87,22,9,49,20,56,62,86,5,39,14,16,15,11,29,27,32,44,0,12],[4,34,76,17,57,28,92,61,38,88,13,68,58,7,65,44,29,98,10,85,99,2,11,80],[9,99,19,40,52,25,2,11,10,47,43,7,88,72,13,71,46,20,33,8,94,93,37,28],[0,90,61,59,27,53,43,73,30,72,45,31,68,70,69,79,55,80,86,60,94,63,6,8],[41,61,67,79,40,1,9,49,22,4,37,47,2,44,90,71,24,94,20,98,96,51,95,84],[98,53,55,95,86,73,23,27,14,19,12,50,68,15,32,82,92,37,81,4,93,87,24,13],[17,45,81,65,11,18,6,69,48,47,5,54,32,72,28,51,92,53,79,44,26,88,59,33],[53,92,25,94,80,99,60,27,3,69,90,14,20,8,93,71,84,1,42,78,97,43,24,7],[9,76,20,69,72,11,4,37,43,74,49,8,47,82,83,86,51,7,73,6,46,14,77,50],[97,11,26,13,92,98,8,51,31,20,96,32,3,15,74,25,78,49,23,67,24,52,45,56],[62,26,58,37,0,12,30,87,96,32,13,41,33,36,10,46,83,98,6,66,53,21,63,4],[99,6,69,77,80,40,0,67,16,31,13,51,56,17,82,72,47,61,59,35,76,15,28,54],[10,99,2,98,81,51,59,57,79,15,11,85,39,27,22,0,32,65,44,67,14,68,9,38],[50,87,73,9,91,68,54,71,93,72,76,82,53,58,78,36,40,95,67,92,30,98,79,69],[57,30,79,87,96,47,35,6,71,22,31,50,93,5,69,13,81,0,74,27,14,54,18,52],[98,52,96,10,35,68,72,87,60,63,38,65,9,19,54,80,95,40,56,41,36,81,79,37],[42,41,8,2,54,91,57,6,67,34,19,98,58,38,96,44,75,94,72,79,22,87,28,70],[1,8,87,53,58,54,64,57,95,7,99,51,3,84,46,86,75,29,22,48,61,70,91,49],[10,19,44,92,66,13,15,41,57,81,53,1,0,3,49,4,6,5,47,17,2,34,8,86],[45,28,44,42,50,76,63,21,80,83,95,7,14,89,37,81,40,78,18,62,73,12,57,1],[61,84,68,9,17,92,72,24,60,12,14,67,8,7,50,77,47,97,54,87,45,13,18,53],[70,12,3,72,0,22,85,44,28,94,86,2,99,32,82,34,65,63,96,83,52,35,91,74],[81,55,16,96,47,73,53,29,52,68,15,41,92,91,64,83,75,35,65,58,21,45,11,82],[91,22,45,48,24,5,47,4,83,38,42,10,19,44,13,89,31,96,78,7,49,34,0,79],[6,51,8,16,35,28,57,89,68,14,88,64,18,50,75,82,61,99,39,69,1,37,9,31],[3,34,29,54,48,73,60,52,99,39,81,45,38,91,71,97,23,72,67,70,15,68,65,88],[35,49,10,71,9,54,58,22,93,85,2,26,18,98,73,52,40,60,20,97,66,25,79,68],[37,79,30,43,83,92,60,50,41,24,56,61,3,69,74,70,53,23,90,18,14,55,31,47],[49,1,78,89,3,74,91,85,54,87,96,6,42,2,92,79,41,83,20,95,32,60,43,11],[81,85,79,41,37,38,68,9,19,93,16,91,10,48,43,71,20,87,60,36,56,46,84,80],[19,2,52,38,80,27,91,29,69,9,57,67,1,11,39,22,45,44,58,65,7,15,77,73],[72,92,51,86,22,0,67,83,90,44,23,77,66,97,82,88,43,7,13,9,53,47,57,59],[3,93,5,81,44,58,10,43,45,42,36,56,84,14,78,97,31,52,88,89,2,57,39,70],[2,29,94,53,30,67,71,1,6,87,11,44,58,59,23,41,73,85,49,70,16,84,32,13],[75,25,72,0,53,21,70,24,6,27,34,20,86,67,93,26,64,56,12,47,77,44,87,7],[31,50,96,74,67,18,7,20,6,44,59,22,72,51,30,47,56,88,21,66,13,68,38,8],[32,68,79,13,80,42,52,27,96,84,15,28,95,75,22,62,8,0,14,38,65,26,39,35],[79,93,7,84,60,9,17,76,19,67,70,94,53,2,32,15,82,88,54,83,25,59,91,6],[11,71,37,39,78,28,7,26,77,64,52,73,14,46,8,16,23,2,50,86,5,84,67,59],[57,4,58,29,83,71,34,76,78,55,90,98,77,97,65,8,96,40,2,79,0,3,19,81],[59,30,95,48,96,98,51,40,5,64,49,3,62,44,72,90,66,25,22,26,39,74,16,27],[18,17,76,92,23,58,57,13,65,73,21,93,81,34,14,86,36,56,1,51,99,72,79,59],[78,96,34,5,92,12,55,67,23,14,83,73,81,11,54,95,94,17,56,29,51,87,33,6],[44,34,9,54,13,55,92,86,6,19,97,31,15,73,11,59,30,68,18,16,3,98,89,5],[76,45,79,7,55,98,71,83,52,47,37,38,54,70,82,88,17,74,33,6,23,73,97,57],[40,22,17,80,44,6,29,35,13,4,46,62,31,20,89,90,53,92,64,94,42,26,97,3],[29,4,61,58,31,56,79,85,38,22,86,65,88,77,28,23,7,87,83,50,33,15,37,45],[56,35,64,79,92,41,17,36,70,99,44,75,31,23,61,91,32,89,1,19,90,28,48,9],[67,11,19,66,28,31,60,43,99,86,92,72,62,59,20,41,65,63,7,13,48,54,52,47],[9,35,89,31,47,30,76,99,57,5,48,81,88,40,17,41,59,68,61,29,51,96,79,42],[69,11,17,55,45,59,25,51,34,38,74,52,8,40,67,84,42,92,71,61,86,30,99,78],[98,41,55,70,13,39,78,96,48,6,47,36,18,21,87,17,31,43,66,97,2,86,38,7],[8,83,56,43,39,23,6,71,51,65,93,48,3,15,54,40,20,62,86,68,44,91,58,85],[77,6,79,31,1,62,92,54,2,34,61,9,17,72,47,65,81,73,46,11,40,89,87,63],[46,78,40,50,5,87,4,83,19,85,74,66,89,84,51,73,34,26,98,48,79,20,75,25],[10,87,17,15,60,99,91,70,82,52,66,65,92,1,0,16,12,78,57,21,43,4,62,48],[53,61,99,66,12,36,42,98,77,7,50,11,15,9,62,73,6,37,67,40,87,93,86,19],[93,20,75,94,55,36,19,44,60,77,97,56,39,54,66,7,45,86,69,72,78,50,22,28],[20,27,9,58,77,10,51,37,45,56,92,97,94,8,88,54,76,95,71,7,4,24,6,29],[42,95,99,0,22,97,86,85,73,35,43,70,10,81,92,44,82,77,11,52,69,54,84,49],[43,31,8,34,28,75,24,62,63,48,26,7,87,79,10,18,98,6,64,4,51,78,29,76],[91,48,65,18,23,64,34,27,66,62,92,36,9,54,4,93,28,82,83,5,95,33,52,0],[24,23,88,70,48,95,87,8,43,93,77,46,81,22,11,19,38,40,99,79,1,7,13,29],[14,28,76,22,17,52,87,48,10,92,77,18,51,54,53,66,49,4,35,99,61,39,83,31],[5,92,88,26,90,61,82,38,4,29,19,28,21,95,96,78,25,50,51,85,49,15,54,72],[84,88,15,41,45,68,94,25,24,66,83,60,40,27,0,73,69,78,37,75,95,43,16,70],[78,12,57,37,8,29,86,62,79,7,19,5,2,6,92,18,23,74,50,93,36,52,88,91],[43,75,2,57,31,30,55,3,76,45,26,74,9,29,63,38,37,10,82,46,78,16,5,17],[14,94,77,44,20,73,29,8,50,78,74,85,38,16,61,89,19,42,43,1,99,81,10,54],[69,79,56,0,76,64,47,32,72,62,8,99,71,23,10,87,68,13,34,22,24,59,60,27],[50,56,29,9,47,86,71,30,68,76,59,63,20,44,28,17,32,55,25,13,36,82,6,43],[50,89,14,17,58,8,88,66,53,94,98,67,3,21,84,18,85,68,23,91,46,5,48,2],[27,67,56,77,37,54,46,60,64,25,1,17,45,99,97,40,71,89,69,65,86,10,47,38],[37,45,31,42,20,93,15,26,39,74,59,82,49,75,5,68,70,53,95,16,43,4,56,6],[97,53,32,55,89,37,86,39,11,50,6,29,75,22,12,3,94,36,41,42,52,60,79,98],[35,79,81,89,11,59,23,36,3,4,2,28,93,21,46,13,58,70,66,74,50,31,42,33],[60,65,49,54,22,61,53,56,27,46,67,50,31,23,73,80,75,58,16,14,51,15,74,69],[19,42,34,33,82,14,77,38,28,56,95,63,89,40,58,98,72,18,81,41,57,85,36,75],[92,49,99,10,53,97,39,5,59,94,58,64,25,32,50,20,19,66,11,27,70,51,15,4],[37,96,52,16,82,3,56,83,42,25,72,68,63,48,0,89,10,46,15,81,87,66,17,38],[40,30,35,7,72,34,28,59,57,6,89,75,73,22,13,62,80,67,65,60,39,55,99,16],[51,53,61,90,4,6,32,21,41,94,38,5,11,18,65,31,22,20,98,80,91,55,29,40],[18,50,34,62,31,37,57,76,56,72,3,85,97,6,95,0,29,94,71,67,14,45,64,84],[32,83,2,27,95,5,8,85,78,84,63,46,25,43,60,51,6,53,14,89,86,71,57,93],[73,91,62,60,58,64,21,85,61,56,96,40,51,78,13,38,27,72,18,36,79,92,41,5],[17,14,92,47,44,0,4,58,68,84,49,64,11,98,26,43,71,61,78,52,94,69,34,39],[0,4,9,17,6,52,55,53,5,95,83,66,90,40,31,76,63,47,43,56,99,74,88,57],[22,83,56,68,19,44,7,12,88,57,47,51,9,16,40,3,18,81,48,92,69,43,36,24],[51,91,86,8,23,9,69,93,56,36,99,16,6,94,11,31,79,72,74,66,87,35,5,10],[20,52,53,64,10,86,40,54,82,39,79,74,35,76,61,21,81,34,47,45,31,15,27,18],[96,58,79,22,45,50,28,44,38,83,24,67,40,52,94,85,9,33,68,62,11,95,26,63],[47,74,3,38,49,6,34,44,15,60,26,70,37,50,95,31,1,2,55,28,89,32,80,86],[29,20,39,76,63,10,69,84,9,47,99,44,68,37,32,62,5,19,4,65,33,86,49,22],[16,90,92,9,36,61,74,85,48,17,18,98,68,27,60,29,20,58,40,25,75,71,94,8],[7,75,66,95,61,74,34,0,79,10,57,88,3,69,32,37,62,21,84,28,68,14,78,25],[84,29,0,31,54,3,52,14,41,11,42,65,32,91,71,57,46,28,9,72,2,25,16,81],[82,25,39,71,30,93,98,97,70,16,17,2,7,65,75,20,3,96,78,57,52,44,23,60],[35,41,44,22,24,12,82,97,0,31,25,18,7,92,75,46,2,61,43,26,95,13,64,84],[79,90,93,99,41,50,21,58,12,22,13,62,78,9,8,20,44,52,1,15,3,39,65,76],[64,16,2,57,13,45,90,9,4,77,87,17,52,41,24,72,70,71,75,66,56,79,18,5],[34,98,44,52,97,94,65,69,1,19,39,29,74,89,10,9,35,30,64,96,93,16,50,56],[41,29,28,50,81,64,70,19,48,92,85,88,21,63,1,2,71,75,20,84,60,26,83,9],[49,13,59,81,66,94,3,16,78,36,47,34,86,25,51,79,91,44,24,80,0,42,30,15],[24,62,55,41,42,0,77,91,46,89,88,26,50,65,74,39,81,13,61,56,35,67,17,52],[90,51,96,24,22,60,67,81,34,17,70,41,28,39,59,56,69,72,8,6,32,49,64,54],[73,5,40,82,0,32,4,27,13,68,57,93,45,33,59,10,62,39,65,85,67,54,52,19],[90,18,73,30,68,62,69,14,59,91,93,60,65,54,28,46,86,70,89,44,64,83,78,4],[74,42,40,3,64,82,45,27,75,7,60,8,35,80,89,98,56,2,20,86,38,59,16,11],[96,23,29,31,43,78,7,71,6,22,20,13,8,99,86,34,33,85,60,98,70,4,26,82],[17,22,60,47,19,84,7,20,21,39,43,71,11,97,15,29,12,79,10,36,34,48,87,95],[0,24,95,75,42,19,36,40,52,8,91,82,20,16,17,88,41,89,64,58,9,32,49,28],[82,37,58,41,16,18,28,99,91,7,84,35,24,71,36,34,8,81,23,21,70,51,33,94],[25,97,49,11,54,74,0,9,64,51,23,37,15,99,10,67,43,17,96,31,42,98,26,91],[29,50,80,48,39,32,85,28,62,70,14,98,41,86,95,60,3,56,81,1,75,40,5,44],[32,59,0,62,64,28,93,45,40,69,53,46,71,44,39,31,81,27,70,18,8,19,2,17],[99,1,71,91,47,89,84,20,26,88,64,3,78,4,24,55,19,96,7,50,82,93,34,15],[50,71,0,72,53,14,46,2,11,74,13,62,81,27,61,90,85,20,52,97,80,10,23,86],[59,98,75,61,3,55,48,6,20,82,35,51,74,92,39,84,40,76,7,72,14,28,65,43],[30,34,25,73,88,47,27,32,0,2,97,3,33,81,19,83,4,80,79,96,7,91,17,16],[20,68,28,19,96,71,74,22,50,15,77,27,33,31,75,2,14,82,72,61,94,55,60,21],[56,58,19,79,33,55,43,95,20,0,23,45,4,51,88,53,38,67,63,11,35,8,59,75],[1,11,90,86,95,72,31,70,46,3,14,75,50,79,43,16,44,66,97,40,0,76,58,41],[78,38,68,33,12,45,50,22,66,55,1,67,11,82,57,0,96,15,61,54,88,83,89,7],[32,64,3,18,94,23,89,90,45,67,52,30,77,54,92,57,37,69,41,19,65,48,16,63],[0,6,34,90,45,16,72,80,61,51,64,71,9,32,27,88,55,25,41,62,59,47,22,54],[74,95,99,31,62,38,40,37,88,52,2,78,69,49,57,23,46,26,11,43,25,1,91,73],[46,85,32,65,97,28,92,94,3,38,84,24,14,48,88,93,83,45,54,90,98,35,58,40],[25,45,4,52,80,93,68,88,8,82,43,5,22,35,98,97,79,28,64,75,86,87,14,60],[79,45,37,26,91,6,50,96,11,60,85,14,62,9,8,63,88,15,1,70,2,34,87,7],[48,86,31,34,7,93,12,99,39,88,76,21,55,27,59,89,37,52,25,8,92,28,69,45],[14,39,41,44,47,38,2,81,15,20,64,0,78,99,92,1,26,58,24,29,43,79,56,27],[71,50,20,73,93,32,5,38,30,16,31,2,54,23,22,63,59,45,49,15,83,75,19,3],[82,64,57,74,6,33,77,16,42,10,65,7,92,37,83,12,44,4,45,23,90,52,70,5],[15,85,27,50,54,57,53,34,96,16,36,80,55,3,78,92,48,61,0,33,67,69,39,17],[61,28,48,70,7,19,51,91,55,11,88,85,14,84,60,77,49,79,63,0,66,82,78,50],[6,44,42,98,86,47,46,97,1,58,49,74,33,57,24,56,39,78,29,94,15,22,68,65],[22,76,88,57,85,71,84,56,92,17,54,11,37,65,49,79,58,30,5,12,72,82,47,89],[18,65,34,20,15,6,31,79,77,4,43,11,3,92,95,17,32,7,74,84,89,2,0,72],[21,86,59,92,66,19,24,12,51,1,94,67,74,33,42,46,47,65,29,71,37,2,0,13],[23,15,34,48,52,73,20,65,82,97,96,69,3,16,2,74,27,84,38,92,47,26,43,4],[29,33,9,95,21,71,74,93,32,5,99,43,55,85,59,39,60,62,97,16,4,12,96,22],[98,51,21,37,10,66,63,72,82,16,35,69,87,48,80,20,50,32,49,59,53,76,92,3],[31,56,88,81,5,4,85,98,50,89,91,43,48,47,17,41,7,87,92,67,8,95,86,22],[78,2,55,61,32,56,22,35,28,75,9,71,43,82,76,87,64,24,60,11,31,45,12,44],[61,84,65,4,55,40,35,1,6,10,52,78,24,71,11,46,48,91,81,9,77,86,29,70],[27,50,38,80,56,45,19,6,60,1,55,96,40,63,93,2,14,94,9,46,51,81,84,26],[69,98,28,61,78,93,79,41,89,18,77,4,52,38,85,91,53,5,9,0,59,50,39,3],[82,88,11,32,14,29,98,52,66,22,12,68,92,36,65,75,39,9,19,73,35,46,16,55],[87,69,49,56,74,32,90,6,45,5,47,65,80,31,50,34,19,21,92,10,63,15,35,97],[53,60,55,28,71,86,9,52,44,7,4,30,80,42,18,8,40,89,45,26,79,13,2,95],[22,94,25,33,44,67,98,84,54,28,77,83,68,34,5,11,15,53,7,74,49,61,90,13],[13,35,25,14,73,89,26,83,62,20,2,67,77,43,11,37,94,32,36,45,58,3,8,17],[81,14,29,24,55,27,76,70,32,93,69,18,22,5,31,52,23,41,20,66,11,47,83,26],[71,13,74,86,30,31,81,7,65,33,59,63,39,28,77,70,9,36,43,61,91,27,41,84],[11,79,27,88,66,61,99,13,9,52,71,32,59,6,33,16,34,89,73,18,77,15,87,76],[55,26,63,62,72,8,11,76,12,31,0,51,97,77,29,92,90,14,79,39,4,68,71,2],[72,64,50,52,37,24,7,4,48,29,58,70,42,80,13,51,69,88,89,47,12,83,75,36],[51,63,25,64,59,2,23,13,15,3,20,49,36,17,60,94,27,33,4,58,40,70,85,29],[67,44,93,28,83,48,43,12,15,38,98,17,78,0,57,59,82,81,37,99,51,74,52,19],[93,0,50,45,22,53,12,32,76,46,8,19,61,4,51,87,30,17,62,18,43,49,7,64],[3,8,50,54,85,16,11,13,34,9,45,92,81,73,12,53,41,66,23,60,95,68,40,4],[50,65,55,60,25,21,46,72,11,61,19,30,48,52,43,31,53,28,32,40,23,79,68,88],[41,17,9,19,70,27,25,29,14,4,94,46,57,2,91,48,63,0,69,61,43,68,71,80],[3,53,4,40,92,38,45,76,68,63,2,37,60,55,89,83,46,25,82,44,51,56,8,21],[23,69,24,11,16,88,6,86,44,22,34,10,81,30,99,59,9,8,40,62,79,51,1,78],[57,43,39,34,89,61,35,23,98,9,3,92,55,93,64,13,27,25,65,18,19,53,79,80],[97,79,75,89,84,0,5,95,68,81,80,90,45,91,59,61,65,41,13,10,71,34,33,44],[94,57,9,29,58,35,1,84,59,30,38,8,64,32,97,71,11,48,34,28,69,4,23,31],[43,84,71,89,40,60,31,96,68,98,53,87,55,19,95,91,69,57,46,1,51,32,61,10],[53,61,11,7,71,76,27,54,83,67,12,81,15,33,94,84,10,69,36,97,29,17,45,42],[96,5,16,92,37,41,18,43,39,55,20,19,67,75,63,94,74,4,29,97,28,70,76,3],[88,28,30,41,16,67,79,84,82,72,89,26,86,37,12,65,56,87,93,76,39,38,44,98],[0,2,42,80,19,77,85,31,70,87,90,78,49,74,8,37,32,73,33,68,39,62,47,83],[18,64,3,26,15,84,8,47,6,61,4,36,39,83,69,80,49,70,12,11,79,0,9,62],[87,57,5,39,50,17,88,9,86,76,37,75,19,68,74,0,48,85,33,78,91,83,81,46],[65,30,42,98,70,58,3,79,76,77,63,93,90,56,36,47,6,2,85,14,82,35,10,43],[30,89,2,56,43,20,5,71,36,63,32,39,14,6,57,72,69,79,0,64,23,4,18,21],[36,16,83,61,63,41,76,10,95,79,44,4,69,13,84,98,45,86,96,73,20,93,75,71],[61,56,26,23,60,36,35,47,97,51,73,95,72,34,24,31,70,59,15,18,33,9,81,68],[20,78,9,99,37,72,68,54,25,87,71,14,74,97,61,7,33,10,56,12,47,36,90,69],[28,96,92,86,47,25,98,53,39,99,49,42,97,34,38,72,63,58,85,91,18,93,87,57],[29,66,41,94,11,10,61,16,28,55,44,65,95,23,72,56,33,1,60,91,63,2,62,12],[28,89,29,78,39,38,85,33,49,46,0,43,76,79,34,73,84,3,14,19,4,55,65,27],[0,74,53,46,94,16,3,82,80,43,54,85,37,34,7,68,36,23,78,67,21,57,55,8],[71,31,47,83,1,10,15,57,23,40,48,88,59,13,63,28,99,34,52,64,73,58,4,32],[51,78,48,71,74,95,18,54,84,10,99,22,42,23,60,16,5,63,7,96,37,13,88,8],[97,26,91,64,85,93,67,16,95,28,38,94,74,12,1,6,25,76,5,17,43,14,48,2],[68,73,31,56,67,49,85,50,42,8,65,32,22,0,89,44,7,60,39,3,47,25,57,55],[20,45,68,7,53,69,99,22,66,87,43,74,60,58,41,40,4,84,55,54,79,91,25,90],[63,15,0,1,9,10,34,46,50,79,83,18,32,14,47,68,71,81,52,65,60,66,36,75],[7,18,56,46,26,37,68,15,36,72,39,74,20,32,40,85,84,82,60,21,19,38,4,63],[88,94,57,59,67,66,70,99,44,73,82,63,6,18,13,38,1,87,22,85,33,58,95,17],[12,20,45,81,1,95,36,78,8,28,31,19,69,55,94,30,79,92,83,22,68,76,3,66],[33,84,19,98,51,45,73,7,2,97,85,8,46,48,25,96,40,43,77,56,83,55,58,36],[62,48,82,75,81,34,20,10,74,44,11,29,41,72,38,64,27,88,47,32,0,91,69,7],[4,71,98,32,1,18,54,43,21,81,28,80,52,58,31,46,55,14,62,72,0,91,20,59],[51,72,93,97,10,76,9,22,63,0,79,91,64,88,74,48,81,61,7,25,73,86,6,17],[35,11,96,73,76,97,71,5,16,57,72,56,30,92,49,83,75,53,99,98,39,46,62,40],[42,73,65,54,38,94,28,50,89,34,80,37,64,29,14,15,67,25,44,18,91,90,58,87],[23,85,72,60,1,64,2,15,21,87,6,47,19,89,38,43,20,80,92,98,58,79,41,69],[36,15,45,4,51,9,16,59,78,86,60,27,44,74,98,46,21,80,32,29,65,68,90,84],[85,10,6,97,67,8,28,93,16,27,81,11,82,0,51,92,90,34,12,43,52,46,91,57],[94,59,22,36,42,64,50,68,74,51,31,96,79,23,15,71,56,97,95,4,28,14,76,37],[10,15,3,30,51,67,6,27,46,49,22,89,66,85,21,92,47,7,76,26,57,75,97,45],[29,55,20,24,74,6,91,60,64,19,48,54,21,8,45,25,33,18,39,4,26,11,52,43],[70,58,23,87,34,28,71,88,12,77,63,99,30,52,86,44,27,82,57,68,91,53,20,61],[82,18,43,23,80,64,39,50,26,7,8,86,5,71,92,70,1,67,89,84,3,62,35,57],[38,45,26,80,99,3,67,78,8,9,19,55,93,18,77,39,46,96,62,73,56,84,58,92],[86,72,98,91,4,20,80,29,69,51,78,16,7,43,70,49,23,54,92,67,77,82,66,30],[72,55,3,64,85,87,35,22,59,79,6,49,52,39,71,15,20,42,63,92,97,96,98,37],[15,92,0,66,73,3,81,87,46,84,34,43,8,1,5,60,68,55,6,89,76,62,65,2],[8,87,25,83,21,17,55,65,78,64,20,82,51,67,38,50,62,97,9,12,91,99,24,27],[6,64,50,90,88,43,47,26,78,40,79,8,72,93,42,74,45,29,59,12,24,44,61,83],[46,86,50,42,27,35,72,20,23,89,88,14,90,54,24,44,79,51,34,8,0,95,94,83],[65,59,27,57,63,39,8,85,94,80,87,1,67,89,81,75,83,44,62,98,24,47,96,78],[79,92,53,33,55,25,44,4,63,24,46,49,93,2,48,75,37,14,45,83,23,72,20,29],[98,93,20,55,11,33,54,70,19,16,17,40,88,50,1,46,48,24,30,74,47,87,4,97],[4,20,76,82,53,45,30,51,79,92,49,12,11,96,70,46,1,33,35,89,61,16,22,88],[90,29,21,42,59,93,94,47,24,27,65,99,43,58,38,57,66,91,3,49,7,61,17,95],[18,36,52,25,55,89,78,37,3,69,4,13,58,82,20,49,24,68,38,76,29,33,75,51],[53,96,36,65,73,98,33,19,48,0,3,23,94,28,54,2,43,25,22,97,79,55,89,59],[71,43,60,74,16,55,40,14,24,77,44,45,48,6,37,75,91,1,87,11,85,39,51,17],[4,23,66,93,62,79,45,14,11,0,95,49,50,63,36,98,57,64,41,48,32,85,82,22],[8,86,0,77,90,89,27,9,53,6,39,32,56,37,92,11,68,41,57,55,85,96,44,79],[21,13,65,84,8,16,11,25,49,77,70,45,79,24,97,89,39,95,85,41,42,6,17,99],[66,61,85,94,16,92,84,36,76,22,97,14,25,35,17,77,80,30,13,39,75,2,33,21],[99,64,70,47,95,49,76,40,37,78,51,54,2,32,58,81,29,27,15,92,20,74,84,21],[96,39,66,9,64,58,59,2,47,91,8,67,56,52,38,6,51,21,89,61,92,24,71,15],[42,27,35,90,93,86,49,84,11,21,76,6,97,89,53,67,39,61,62,59,2,22,88,13],[39,95,59,14,84,13,12,45,99,82,8,97,64,0,7,27,62,40,89,86,25,20,70,3],[97,29,47,74,70,5,19,13,22,62,40,14,93,59,58,90,57,56,64,17,35,98,54,61],[81,26,60,80,96,20,70,5,27,21,10,17,43,63,98,67,95,46,94,93,11,84,35,79],[50,33,7,62,31,3,71,4,43,95,20,58,88,32,44,97,12,18,11,23,6,57,36,70],[99,62,25,44,91,66,3,40,13,93,89,14,2,88,83,54,22,71,35,97,36,0,1,10],[40,83,70,64,33,81,24,45,78,72,49,1,88,29,73,52,58,5,89,31,63,94,28,60],[92,3,78,85,65,49,62,74,7,73,86,4,88,19,83,0,97,17,81,98,16,37,15,33],[66,97,30,61,83,57,87,19,86,53,89,73,79,70,17,72,90,1,85,74,96,36,78,16],[5,33,78,98,14,84,25,69,31,12,27,1,3,41,39,92,67,81,91,83,94,90,58,57],[33,36,0,90,83,12,6,88,49,7,48,39,5,80,63,42,60,59,98,50,41,57,29,30],[23,11,83,76,28,58,43,66,20,17,1,24,91,29,48,81,5,61,88,74,94,40,39,19],[39,11,68,79,64,37,52,71,4,95,67,46,38,0,15,92,80,74,70,83,34,3,40,20],[26,11,64,59,57,39,44,90,92,80,21,12,34,0,63,56,45,62,81,49,84,89,50,86],[50,8,69,59,15,90,24,28,33,25,60,75,94,76,85,53,2,62,44,46,56,81,31,12],[69,49,82,26,29,43,8,73,99,46,64,84,15,96,33,36,7,97,2,42,30,81,77,54],[56,86,73,75,1,11,31,78,61,98,82,24,57,46,14,90,53,45,3,49,66,26,37,17],[57,19,87,80,50,29,28,44,27,4,97,91,85,65,51,95,81,32,8,66,79,45,49,14],[69,13,77,53,52,78,6,71,51,29,8,16,93,7,49,70,90,26,36,39,50,65,42,74],[94,9,79,39,89,2,42,46,83,61,41,10,75,87,49,44,72,51,45,37,76,34,97,24],[11,75,27,98,20,70,13,66,14,63,97,0,18,16,9,81,79,8,25,12,39,65,92,38],[37,31,24,14,59,95,84,27,94,35,98,16,20,43,33,23,86,15,58,77,7,9,72,88]];
 const PACKS={all:[...Array(100).keys()],'70':[...Array(25).keys()],'80':[...Array(25).keys()].map(i=>i+40),'90':[...Array(25).keys()].map(i=>i+75)};
 let pack='all',pattern='line',played=[],timer=null,left=30,running=false,players=[];
 const $=id=>document.getElementById(id);
+function ytUrl(s){return 'https://www.youtube.com/watch?v='+s[2]}
+function spUrl(s){return 'https://open.spotify.com/search/'+encodeURIComponent(s[0]+' '+s[1])}
 function pool(){return PACKS[pack].filter(i=>!played.includes(i))}
+function showSong(i){
+  const s=SONGS[i];
+  $('nowNum').textContent='Song #'+(i+1)+' · '+played.length+' played · '+pool().length+' left';
+  $('nowTitle').textContent=s[0];
+  $('nowArtist').textContent='🎤 '+s[1];
+  $('ytLink').href=ytUrl(s);
+  $('spLink').href=spUrl(s);
+  $('playRow').classList.remove('hidden');
+}
 function renderPat(){const g=$('patGrid');g.innerHTML='';
- for(let j=0;j<25;j++){const d=document.createElement('div');const r=Math.floor(j/5),c=j%5;
+ for(let j=0;j<25;j++){const d=document.createElement('div');const r=Math.floor(j/5);
   if(j===12){d.className='free';d.textContent='FREE'}
   else if(pattern==='full'||(pattern==='line'&&r===2)||(pattern==='corners'&&[0,4,20,24].includes(j)))d.className='on';
   g.appendChild(d)}
@@ -104,30 +167,35 @@ function renderPat(){const g=$('patGrid');g.innerHTML='';
 function renderGrid(){const g=$('songGrid');g.innerHTML='';
  SONGS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;
   if(played.includes(i))b.className=played[played.length-1]===i?'last':'played';
-  b.onclick=()=>$('songInfo').textContent=(i+1)+'. '+s[0]+' — '+s[1]+(played.includes(i)?' ✅ played':'');
+  b.onclick=()=>{
+    const info=$('songInfo');
+    info.innerHTML=(i+1)+'. <b>'+s[0]+'</b> — '+s[1]+(played.includes(i)?' ✅':'')+
+      '<div class="miniLinks"><a class="btn ytBtn" href="'+ytUrl(s)+'" target="_blank" rel="noopener">▶ YouTube</a>'+
+      '<a class="btn spBtn" href="'+spUrl(s)+'" target="_blank" rel="noopener">🎧 Spotify</a></div>';
+  };
   g.appendChild(b)});
  $('playedCount').textContent='('+played.length+' / '+PACKS[pack].length+')';
- $('count').textContent=pool().length+' songs left in the hat • '+played.length+' played'}
+ if(!played.length)$('nowNum').textContent='Ready · '+pool().length+' Songs in the Hat'}
 function setTimer(v){left=v;$('tsec').textContent=Math.ceil(left);
- $('arc').style.strokeDashoffset=352*(1-Math.min(left,30)/30)}
-function startTimer(){stopTimer();running=true;$('pause').textContent='⏸️ Pause';
+ $('arc').style.strokeDashoffset=188.5*(1-Math.min(left,30)/30)}
+function startTimer(){stopTimer();running=true;$('pause').textContent='⏸ Pause';
  timer=setInterval(()=>{left-=.1;setTimer(Math.max(left,0));
-  if(left<=0){stopTimer();$('msg').textContent='⏰ Time! Next song — tap DRAW SONG 🎲';
+  if(left<=0){stopTimer();$('msg').textContent='⏰ Time! Tap DRAW SONG for the next hit 🎲';
    if(navigator.vibrate)navigator.vibrate([200,100,200])}},100)}
 function stopTimer(){if(timer)clearInterval(timer);timer=null;running=false}
-function draw(){const p=pool();if(!p.length){$('msg').textContent='🎉 All songs played! Start a new game.';return}
+function draw(){const p=pool();if(!p.length){$('msg').textContent='🎉 All songs played! Tap Reset for a new game.';return}
  let ticks=0;const iv=setInterval(()=>{const s=SONGS[p[Math.floor(Math.random()*p.length)]];
   $('nowTitle').textContent=s[0];$('nowArtist').textContent=s[1];ticks++;
-  if(ticks>12){clearInterval(iv);const i=p[Math.floor(Math.random()*p.length)];played.push(i);
-   $('nowTitle').textContent=SONGS[i][0];$('nowArtist').textContent='🎤 '+SONGS[i][1];
+  if(ticks>10){clearInterval(iv);const i=p[Math.floor(Math.random()*p.length)];played.push(i);
+   showSong(i);
    $('now').classList.remove('spin');void $('now').offsetWidth;$('now').classList.add('spin');
-   $('msg').textContent='🎶 Play it loud — 30 seconds, everyone sing!';
-   renderGrid();setTimer(30);startTimer()}},70)}
-function confetti(){const cols=['#ffc107','#e91e63','#4caf50','#ff5722','#9c27b0','#00bcd4'];
- for(let i=0;i<90;i++){const d=document.createElement('div');d.className='confetti';
+   $('msg').textContent='🎶 Tap YouTube or Spotify above — sing for 30s!';
+   renderGrid();setTimer(30);startTimer()}},65)}
+function confetti(){const cols=['#ffc107','#e91e63','#4caf50','#ff5722','#9c27b0','#ff9800'];
+ for(let i=0;i<80;i++){const d=document.createElement('div');d.className='confetti';
   d.style.left=Math.random()*100+'vw';d.style.background=cols[i%6];
   d.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(d);
-  setTimeout(()=>d.remove(),3800)}}
+  setTimeout(()=>d.remove(),3600)}}
 function cardCells(n){const p=CARDS[n-1];return p.slice(0,12).concat([-1],p.slice(12))}
 function checkCard(){const n=parseInt($('cardNo').value);
  if(!n||n<1||n>300){$('checkMsg').textContent='Type a card number from 1 to 300.';return}
@@ -152,25 +220,29 @@ function renderPlayers(){const o=$('board2');o.innerHTML='';
   const b=document.createElement('button');b.textContent='🏆 Won!';b.style.padding='6px 10px';
   b.onclick=()=>{p.wins++;renderPlayers();confetti()};li.appendChild(b);o.appendChild(li)})}
 $('draw').onclick=draw;$('check').onclick=checkCard;
-$('pause').onclick=()=>{if(running){stopTimer();$('pause').textContent='▶️ Resume'}
+$('pause').onclick=()=>{if(running){stopTimer();$('pause').textContent='▶ Resume'}
  else if(left>0){startTimer()}};
-$('plus').onclick=()=>{setTimer(left+10);$('msg').textContent='➕ 10 more seconds — sing it again!'};
+$('plus').onclick=()=>{setTimer(left+10);$('msg').textContent='➕ 10 more seconds — keep singing!'};
 $('restartT').onclick=()=>{setTimer(30);startTimer()};
 $('undo').onclick=()=>{played.pop();stopTimer();setTimer(30);renderGrid();
- $('nowTitle').textContent='Song taken back ↩️';$('nowArtist').textContent='Tap DRAW SONG'};
+ if(played.length)showSong(played[played.length-1]);
+ else{$('playRow').classList.add('hidden');$('nowTitle').textContent='Tap DRAW SONG!';$('nowArtist').textContent='🎶 Song taken back ↩️'}};
 $('newGame').onclick=()=>{played=[];stopTimer();setTimer(30);renderGrid();$('board').innerHTML='';
- $('checkMsg').textContent='';$('nowTitle').textContent='New game! 🎉';$('nowArtist').textContent='Tap DRAW SONG'};
+ $('checkMsg').textContent='';$('playRow').classList.add('hidden');$('nowTitle').textContent='New game! 🎉';$('nowArtist').textContent='Tap DRAW SONG'};
 document.querySelectorAll('#pats .chip').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#pats .chip').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');pattern=b.dataset.p;renderPat()});
 document.querySelectorAll('#packs .chip').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#packs .chip').forEach(x=>x.classList.remove('on'));
- b.classList.add('on');pack=b.dataset.k;played=[];renderGrid();
+ b.classList.add('on');pack=b.dataset.k;played=[];renderGrid();$('playRow').classList.add('hidden');
  $('msg').textContent='🎵 New pack loaded — tap DRAW SONG!'});
 $('addP').onclick=()=>{const v=$('pname').value.trim();if(!v)return;
  players.push({name:v,wins:0});$('pname').value='';renderPlayers()};
 $('singoff').onclick=()=>{const p=pool().length?pool():PACKS[pack];
  const s=SONGS[p[Math.floor(Math.random()*p.length)]];
- $('singMsg').textContent='🎤 Sing-off song: "'+s[0]+'" — '+s[1]+'. First to sing the next line wins!'};
-renderPat();renderGrid();setTimer(30);
-</script></body></html>
+ $('singMsg').innerHTML='🎤 Sing-off: <b>"'+s[0]+'"</b> — '+s[1]+'<div class="miniLinks"><a class="btn ytBtn" href="'+ytUrl(s)+'" target="_blank" rel="noopener">▶ YouTube</a><a class="btn spBtn" href="'+spUrl(s)+'" target="_blank" rel="noopener">🎧 Spotify</a></div>'};
+// Optional ?demo=1 shows Song #1 Dancing Queen immediately for clean screenshots
+if(new URLSearchParams(location.search).get('demo')==='1'){played=[0];showSong(0);$('msg').textContent='🎶 Tap YouTube or Spotify above — sing for 30s!';renderGrid();setTimer(24)}
+else{renderPat();renderGrid();setTimer(30)}
+renderPat();
+<\/script></body></html>
